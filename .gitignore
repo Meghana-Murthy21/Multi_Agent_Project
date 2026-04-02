@@ -1,0 +1,8 @@
+.env
+uploaded_pdfs/
+__pycache__/
+*.pyc
+chart_output.png
+myenv/
+*.egg-info/
+.DS_Store

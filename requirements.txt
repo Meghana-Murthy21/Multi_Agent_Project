@@ -1,0 +1,12 @@
+streamlit
+langchain-core
+langchain-community
+langchain-ollama
+langchain-postgres
+pypdf
+psycopg2-binary
+pgvector
+pandas
+matplotlib
+seaborn
+tabulate
