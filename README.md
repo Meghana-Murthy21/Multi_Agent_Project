@@ -187,14 +187,12 @@ Every question and answer is saved to chat_history table in PostgreSQL. Every ag
 ## Sample Questions
 
 **PDF questions**
-- I have used the document of my project of hate speech detection
 - What is sentiment analysis?
 - Explain the methodology used in the paper
 - Summarize the document
 - What are the key findings?
 
 **Database questions**
-- I have created a small dataset of employees
 - Show all employees in IT department
 - Who has the highest salary?
 - Show average salary by department
