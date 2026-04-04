@@ -28,21 +28,55 @@ def decide_format(rows: list, needs_chart: bool) -> str:
     return "table"
 
 
+def detect_chart_type(query: str, rows: list, columns: list) -> str:
+    query_lower = query.lower()
+    
+    pie_keywords = ["pie", "proportion", "percentage", "share", "distribution", "breakdown"]
+    line_keywords = ["trend", "over time", "monthly", "yearly", "growth", "progress"]
+    
+    if any(k in query_lower for k in pie_keywords):
+        return "pie"
+    if any(k in query_lower for k in line_keywords):
+        return "line"
+    return "bar"
+
+
 def generate_chart(rows: list, columns: list, query: str) -> str:
-    """
-    Generates a chart from data and saves it.
-    Returns the file path of saved chart.
-    """
     try:
-        df  = pd.DataFrame(rows)
+        df = pd.DataFrame(rows)
+        chart_type = detect_chart_type(query, rows, columns)
         fig, ax = plt.subplots(figsize=(10, 5))
 
-        # Pick chart type based on data
-        if len(columns) == 2:
-            col_x = columns[0]
-            col_y = columns[1]
+        col_x = columns[0]
+        col_y = columns[1] if len(columns) > 1 else columns[0]
 
-            # Check if y column is numeric
+        if chart_type == "pie":
+            if pd.api.types.is_numeric_dtype(df[col_y]):
+                ax.pie(
+                    df[col_y],
+                    labels=df[col_x],
+                    autopct="%1.1f%%",
+                    startangle=90
+                )
+                ax.set_title(query[:60])
+            else:
+                counts = df[col_x].value_counts()
+                ax.pie(
+                    counts.values,
+                    labels=counts.index,
+                    autopct="%1.1f%%",
+                    startangle=90
+                )
+                ax.set_title(query[:60])
+
+        elif chart_type == "line":
+            if pd.api.types.is_numeric_dtype(df[col_y]):
+                sns.lineplot(data=df, x=col_x, y=col_y, ax=ax, marker="o")
+                ax.set_title(query[:60])
+                plt.xticks(rotation=45, ha="right")
+                plt.tight_layout()
+
+        else:
             if pd.api.types.is_numeric_dtype(df[col_y]):
                 sns.barplot(data=df, x=col_x, y=col_y, ax=ax, palette="Blues_d")
                 ax.set_title(query[:60])
@@ -51,18 +85,8 @@ def generate_chart(rows: list, columns: list, query: str) -> str:
                 plt.xticks(rotation=45, ha="right")
                 plt.tight_layout()
             else:
-                # Count plot
                 df[col_x].value_counts().plot(kind="bar", ax=ax, color="steelblue")
                 ax.set_title(query[:60])
-                plt.tight_layout()
-
-        elif len(columns) >= 3:
-            col_x = columns[0]
-            col_y = columns[1]
-            if pd.api.types.is_numeric_dtype(df[col_y]):
-                sns.lineplot(data=df, x=col_x, y=col_y, ax=ax, marker="o")
-                ax.set_title(query[:60])
-                plt.xticks(rotation=45, ha="right")
                 plt.tight_layout()
 
         chart_path = "chart_output.png"

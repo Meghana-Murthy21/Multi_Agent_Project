@@ -10,3 +10,5 @@ pandas
 matplotlib
 seaborn
 tabulate
+psycopg[binary]
+langchain-text-splitters

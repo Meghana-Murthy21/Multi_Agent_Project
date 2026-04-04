@@ -10,11 +10,11 @@ import streamlit as st
 load_dotenv()
 
 OLLAMA_BASE_URL      = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-DB_NAME              = os.getenv("DB_NAME", "multiagent_db")
-DB_USER              = os.getenv("DB_USER", "postgres")
-DB_PASSWORD          = os.getenv("DB_PASSWORD", "#Megha")
-DB_HOST              = os.getenv("DB_HOST", "localhost")
-DB_PORT              = os.getenv("DB_PORT", "5432")
+DB_NAME     = os.getenv("DB_NAME")
+DB_USER     = os.getenv("DB_USER")
+DB_PASSWORD = os.getenv("DB_PASSWORD")
+DB_HOST     = os.getenv("DB_HOST")
+DB_PORT     = os.getenv("DB_PORT")
 SIMILARITY_THRESHOLD = 0.3
 MAX_RETRIES          = 2
 
